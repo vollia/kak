@@ -52,14 +52,12 @@ plug "ul/kak-lsp" do %{
   hook global WinSetOption filetype=* %{
     set-option window lsp_hover_anchor false
   }
-  hook global WinSetOption filetype=(cmake) %{
+  hook global WinSetOption filetype=cmake %{
       map window user 'l' ': enter-user-mode lsp<ret>' -docstring 'LSP mode'
       lsp-enable-window
       set-option buffer lsp_servers %{
-        [cmake]
-        filetypes= ["cmake"]
-        command= "cmake-language-server"
-        root = "/usr/bin/cmake"
+          [cmake-language-server]
+          root_globs = ["CMakeLists.txt", ".git", ".hg"]
       }
   }
   hook global WinSetOption filetype=(sh) %{
